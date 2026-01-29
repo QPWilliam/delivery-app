@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+      name="viewport"
+    />
+    <title>Reporte Final de Ruta</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#34d399", // Soft Emerald (Claro y Suave)
+              "primary-deep": "#059669", // Darker Emerald for text
+              "bg-app": "#f8fafc", // Very light slate (Limpio)
+              surface: "#ffffff",
+              "text-main": "#334155", // Slate 700
+              "text-sub": "#94a3b8", // Slate 400
+              "accent-red": "#f87171", // Soft Red
+              "accent-red-deep": "#dc2626",
+              "accent-blue": "#60a5fa", // Soft Blue
+              "accent-orange": "#fbbf24", // Soft Amber
+            },
+            fontFamily: {
+              display: ["Work Sans", "sans-serif"],
+            },
+            borderRadius: {
+              xl: "1rem",
+              "2xl": "1.5rem",
+            },
+            boxShadow: {
+              soft: "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font-size: 16px;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-bg-app font-display text-text-main flex flex-col h-screen w-full overflow-hidden selection:bg-primary/20"
+  >
+    <header
+      class="flex items-center justify-between px-5 py-4 bg-surface shadow-sm shrink-0 z-20 border-b border-slate-100"
+    >
+      <button
+        class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-50 text-text-main transition-colors"
+      >
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+      </button>
+      <h2 class="text-lg font-bold tracking-tight text-center text-slate-800">
+        Reporte Final de Ruta
+      </h2>
+      <div class="w-10"></div>
+    </header>
+    <div class="shrink-0 px-5 pt-5 pb-2">
+      <h3
+        class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-3 pl-1"
+      >
+        Resumen de Jornada
+      </h3>
+      <div
+        class="bg-surface rounded-2xl p-5 shadow-soft border border-slate-100"
+      >
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="text-slate-500 text-sm font-medium">Eficiencia Total</p>
+            <div class="flex items-baseline gap-1">
+              <h1 class="text-4xl font-bold text-slate-800 mt-1">100</h1>
+              <span class="text-xl font-bold text-primary">%</span>
+            </div>
+          </div>
+          <div class="relative w-16 h-16 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+              <path
+                class="text-slate-100"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+              ></path>
+              <path
+                class="text-primary drop-shadow-sm"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                stroke="currentColor"
+                stroke-dasharray="100, 100"
+                stroke-linecap="round"
+                stroke-width="3"
+              ></path>
+            </svg>
+            <span
+              class="absolute material-symbols-outlined text-primary text-2xl font-bold"
+              >check_circle</span
+            >
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div
+            class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100"
+          >
+            <span
+              class="material-symbols-outlined text-primary mb-1 text-[22px]"
+              >local_shipping</span
+            >
+            <p class="text-slate-800 text-lg font-bold leading-none">
+              4<span class="text-slate-400 text-sm font-normal">/4</span>
+            </p>
+            <p class="text-slate-400 text-[10px] font-semibold uppercase mt-1">
+              Entregas
+            </p>
+          </div>
+          <div
+            class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100"
+          >
+            <span
+              class="material-symbols-outlined text-accent-blue mb-1 text-[22px]"
+              >schedule</span
+            >
+            <p class="text-slate-800 text-lg font-bold leading-none">
+              6h<span class="text-slate-400 text-sm font-normal">15</span>
+            </p>
+            <p class="text-slate-400 text-[10px] font-semibold uppercase mt-1">
+              Tiempo
+            </p>
+          </div>
+          <div
+            class="flex flex-col items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100"
+          >
+            <span
+              class="material-symbols-outlined text-accent-orange mb-1 text-[22px]"
+              >distance</span
+            >
+            <p class="text-slate-800 text-lg font-bold leading-none">12.5</p>
+            <p class="text-slate-400 text-[10px] font-semibold uppercase mt-1">
+              Km
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-1 flex flex-col min-h-0 relative">
+      <div
+        class="px-6 py-3 shrink-0 flex items-center justify-between bg-bg-app z-10"
+      >
+        <h3 class="text-slate-800 text-lg font-bold tracking-tight">
+          Detalle de Ruta
+        </h3>
+        <span
+          class="text-xs font-semibold text-primary-deep bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20"
+          >4 completadas</span
+        >
+      </div>
+      <div
+        class="absolute top-[52px] left-0 right-0 h-4 bg-gradient-to-b from-bg-app to-transparent z-10 pointer-events-none"
+      ></div>
+      <div class="flex-1 overflow-y-auto px-5 pb-4 no-scrollbar">
+        <div class="relative pl-2 pt-2">
+          <div
+            class="absolute left-[19px] top-4 bottom-8 w-[2px] bg-slate-200 rounded-full"
+          ></div>
+          <div class="relative grid grid-cols-[40px_1fr] gap-x-4 mb-6 group">
+            <div class="flex flex-col items-center pt-1 z-0">
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-full bg-surface text-primary border-2 border-primary shadow-sm z-10"
+              >
+                <span class="material-symbols-outlined text-[20px]">check</span>
+              </div>
+            </div>
+            <div
+              class="bg-surface rounded-xl p-4 shadow-sm border border-slate-100 transition-transform active:scale-[0.99]"
+            >
+              <div class="flex justify-between items-start mb-1.5">
+                <h4 class="text-slate-800 text-base font-bold">
+                  Av. Reforma 222
+                </h4>
+                <span
+                  class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded"
+                  >10:15 AM</span
+                >
+              </div>
+              <div class="flex items-center gap-1.5 text-slate-500">
+                <span class="material-symbols-outlined text-[16px]"
+                  >person</span
+                >
+                <p class="text-sm font-medium">Entregado a Recepción</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative grid grid-cols-[40px_1fr] gap-x-4 mb-6 group">
+            <div class="flex flex-col items-center pt-1 z-0">
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-full bg-surface text-primary border-2 border-primary shadow-sm z-10"
+              >
+                <span class="material-symbols-outlined text-[20px]">check</span>
+              </div>
+            </div>
+            <div
+              class="bg-surface rounded-xl p-4 shadow-sm border border-slate-100 transition-transform active:scale-[0.99]"
+            >
+              <div class="flex justify-between items-start mb-1.5">
+                <h4 class="text-slate-800 text-base font-bold">
+                  Calle 10, Bodega 5
+                </h4>
+                <span
+                  class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded"
+                  >11:30 AM</span
+                >
+              </div>
+              <div class="flex items-center gap-1.5 text-slate-500">
+                <span class="material-symbols-outlined text-[16px]"
+                  >edit_note</span
+                >
+                <p class="text-sm font-medium">Firma de Juan Pérez</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative grid grid-cols-[40px_1fr] gap-x-4 mb-6 group">
+            <div class="flex flex-col items-center pt-1 z-0">
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-full bg-surface text-accent-red border-2 border-accent-red shadow-sm z-10"
+              >
+                <span class="material-symbols-outlined text-[20px]">close</span>
+              </div>
+            </div>
+            <div
+              class="bg-surface rounded-xl p-4 shadow-sm border border-red-100 transition-transform active:scale-[0.99] relative overflow-hidden"
+            >
+              <div
+                class="absolute left-0 top-0 bottom-0 w-1 bg-accent-red"
+              ></div>
+              <div class="flex justify-between items-start mb-1.5 pl-2">
+                <h4 class="text-slate-800 text-base font-bold">
+                  Plaza Central
+                </h4>
+                <span
+                  class="text-xs font-bold text-accent-red-deep bg-accent-red/10 px-2 py-0.5 rounded"
+                  >12:45 PM</span
+                >
+              </div>
+              <div class="flex items-center gap-1.5 text-accent-red pl-2">
+                <span class="material-symbols-outlined text-[16px] fill-current"
+                  >error</span
+                >
+                <p class="text-sm font-medium">Cliente ausente</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative grid grid-cols-[40px_1fr] gap-x-4 group">
+            <div class="flex flex-col items-center pt-1 z-0">
+              <div
+                class="flex items-center justify-center w-10 h-10 rounded-full bg-surface text-primary border-2 border-primary shadow-sm z-10"
+              >
+                <span class="material-symbols-outlined text-[20px]">check</span>
+              </div>
+            </div>
+            <div
+              class="bg-surface rounded-xl p-4 shadow-sm border border-slate-100 transition-transform active:scale-[0.99]"
+            >
+              <div class="flex justify-between items-start mb-1.5">
+                <h4 class="text-slate-800 text-base font-bold">
+                  Oficinas Norte
+                </h4>
+                <span
+                  class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded"
+                  >02:00 PM</span
+                >
+              </div>
+              <div class="flex items-center gap-1.5 text-slate-500">
+                <span class="material-symbols-outlined text-[16px]"
+                  >meeting_room</span
+                >
+                <p class="text-sm font-medium">Entregado en Puerta 3</p>
+              </div>
+            </div>
+          </div>
+          <div class="h-4"></div>
+        </div>
+      </div>
+      <div
+        class="absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-bg-app to-transparent pointer-events-none"
+      ></div>
+    </div>
+    <footer
+      class="bg-surface border-t border-slate-100 px-5 py-4 pb-8 shrink-0 shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.05)] z-20"
+    >
+      <div class="flex flex-col gap-3 max-w-md mx-auto">
+        <button
+          class="flex w-full items-center justify-center rounded-xl h-12 px-4 bg-primary text-white hover:bg-primary-deep transition-all active:scale-[0.98] font-bold text-base shadow-lg shadow-primary/30"
+        >
+          <span class="material-symbols-outlined mr-2">logout</span>
+          Finalizar Turno
+        </button>
+        <button
+          class="flex w-full items-center justify-center rounded-xl h-12 px-4 bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all active:scale-[0.98] font-bold text-sm"
+        >
+          <span class="material-symbols-outlined mr-2 text-[20px]"
+            >picture_as_pdf</span
+          >
+          Generar Reporte PDF
+        </button>
+      </div>
+    </footer>
+  </body>
+</html>

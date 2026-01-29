@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ruta Activa (Paleta Clara)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6BA6FF", // Soft Pastel Blue
+              "primary-dark": "#508ae0",
+              "bg-app": "#F3F6F9", // Very light gray/white
+              surface: "#FFFFFF",
+              "text-main": "#334155", // Slate 700 - soft black
+              "text-secondary": "#94A3B8", // Slate 400 - soft gray
+              "border-soft": "#E2E8F0",
+            },
+            fontFamily: {
+              display: ["Work Sans", "sans-serif"],
+            },
+            borderRadius: {
+              xl: "1rem",
+              "2xl": "1.5rem",
+              "3xl": "2rem",
+            },
+            boxShadow: {
+              soft: "0 4px 20px -2px rgba(107, 166, 255, 0.15)",
+              card: "0 -4px 30px rgba(0, 0, 0, 0.03)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .map-bg {
+        background-color: #f3f6f9;
+        background-image:
+          linear-gradient(#e2e8f0 1px, transparent 1px),
+          linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+        background-size: 50px 50px;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      body {
+        overscroll-behavior-y: none;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-bg-app font-display h-[100dvh] w-full overflow-hidden flex flex-col relative text-text-main"
+  >
+    <div
+      class="absolute top-0 left-0 right-0 z-20 px-4 pt-12 pb-4 pointer-events-none bg-gradient-to-b from-white/60 to-transparent"
+    >
+      <div class="flex items-center justify-between pointer-events-auto">
+        <button
+          class="bg-surface/90 backdrop-blur-md p-2.5 rounded-full shadow-sm border border-white/50 text-text-main hover:bg-gray-50 transition-colors"
+        >
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+        <div
+          class="bg-surface/90 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/50 flex items-center gap-2.5"
+        >
+          <span class="relative flex h-2.5 w-2.5">
+            <span
+              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"
+            ></span>
+            <span
+              class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"
+            ></span>
+          </span>
+          <span class="text-sm font-semibold text-text-main"
+            >En ruta: 4 entregas</span
+          >
+        </div>
+        <button
+          class="bg-surface/90 backdrop-blur-md p-2.5 rounded-full shadow-sm border border-white/50 text-text-main hover:bg-gray-50 transition-colors relative"
+        >
+          <span class="material-symbols-outlined">notifications</span>
+          <span
+            class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-400 rounded-full border border-white"
+          ></span>
+        </button>
+      </div>
+    </div>
+    <div
+      class="absolute inset-0 z-0 map-bg flex items-center justify-center overflow-hidden"
+    >
+      <div
+        class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-50 rounded-full mix-blend-multiply filter blur-3xl opacity-50 pointer-events-none"
+      ></div>
+      <div
+        class="absolute bottom-1/3 right-1/4 w-80 h-80 bg-green-50 rounded-full mix-blend-multiply filter blur-3xl opacity-50 pointer-events-none"
+      ></div>
+      <svg class="absolute inset-0 w-full h-full pointer-events-none z-10">
+        <path
+          d="M120,200 Q200,350 250,450 T380,550 T300,700"
+          fill="none"
+          filter="drop-shadow(0 4px 6px rgba(107, 166, 255, 0.3))"
+          stroke="#6BA6FF"
+          stroke-dasharray="1 0"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="5"
+        ></path>
+        <path
+          d="M250,450 Q280,480 300,500"
+          fill="none"
+          stroke="#FCD34D"
+          stroke-linecap="round"
+          stroke-width="5"
+        ></path>
+      </svg>
+      <div
+        class="absolute top-[180px] left-[100px] z-10 flex flex-col items-center"
+      >
+        <div
+          class="w-8 h-8 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center shadow-sm"
+        >
+          <span
+            class="material-symbols-outlined text-gray-500 text-sm font-bold"
+            >check</span
+          >
+        </div>
+      </div>
+      <div
+        class="absolute top-[430px] left-[230px] z-20 flex flex-col items-center"
+      >
+        <div class="relative group cursor-pointer">
+          <div
+            class="absolute -inset-3 bg-primary/20 rounded-full animate-ping"
+          ></div>
+          <div
+            class="w-12 h-12 rounded-full bg-primary border-[3px] border-white flex items-center justify-center shadow-soft transform transition-transform"
+          >
+            <span class="text-white font-bold text-lg">2</span>
+          </div>
+          <div
+            class="absolute left-1/2 -translate-x-1/2 -top-12 bg-surface px-3 py-1.5 rounded-xl shadow-sm border border-border-soft whitespace-nowrap"
+          >
+            <p class="text-xs font-bold text-text-main">Juan Pérez</p>
+            <div
+              class="absolute bottom-[-5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-surface border-b border-r border-border-soft transform rotate-45"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="absolute top-[530px] left-[360px] z-10 flex flex-col items-center"
+      >
+        <div
+          class="w-9 h-9 rounded-full bg-surface border-2 border-primary/50 flex items-center justify-center shadow-sm"
+        >
+          <span class="text-primary font-bold text-sm">3</span>
+        </div>
+      </div>
+      <div
+        class="absolute top-[680px] left-[280px] z-10 flex flex-col items-center"
+      >
+        <div
+          class="w-9 h-9 rounded-full bg-surface border-2 border-primary/50 flex items-center justify-center shadow-sm"
+        >
+          <span class="text-primary font-bold text-sm">4</span>
+        </div>
+      </div>
+      <div
+        class="absolute right-4 top-32 flex flex-col gap-3 pointer-events-auto"
+      >
+        <button
+          class="w-11 h-11 bg-surface/90 backdrop-blur rounded-xl flex items-center justify-center shadow-sm text-text-main hover:bg-white border border-white/60"
+        >
+          <span class="material-symbols-outlined text-gray-600"
+            >my_location</span
+          >
+        </button>
+        <div
+          class="flex flex-col rounded-xl overflow-hidden shadow-sm bg-surface/90 backdrop-blur border border-white/60"
+        >
+          <button
+            class="w-11 h-11 flex items-center justify-center text-gray-600 hover:bg-white border-b border-gray-100"
+          >
+            <span class="material-symbols-outlined">add</span>
+          </button>
+          <button
+            class="w-11 h-11 flex items-center justify-center text-gray-600 hover:bg-white"
+          >
+            <span class="material-symbols-outlined">remove</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="absolute bottom-0 left-0 right-0 z-30 pointer-events-none flex flex-col justify-end"
+    >
+      <div class="flex justify-end px-6 pb-4 pointer-events-auto">
+        <button
+          class="group flex items-center justify-center rounded-2xl h-14 bg-primary hover:bg-primary-dark shadow-soft hover:shadow-lg transition-all active:scale-95 px-6 gap-2 text-white"
+        >
+          <span class="material-symbols-outlined text-[24px]"
+            >qr_code_scanner</span
+          >
+          <span class="text-sm font-semibold tracking-wide">Escanear</span>
+        </button>
+      </div>
+      <div
+        class="bg-surface shadow-card rounded-t-[2rem] pointer-events-auto flex flex-col max-h-[60vh]"
+      >
+        <div class="w-full flex justify-center pt-3 pb-1 flex-shrink-0">
+          <div class="w-10 h-1 bg-gray-200 rounded-full"></div>
+        </div>
+        <div class="px-6 pb-8 pt-2 overflow-y-auto no-scrollbar flex-1">
+          <div class="flex items-start gap-4 mb-6">
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-center gap-2 mb-1">
+                <span
+                  class="px-2.5 py-1 rounded-lg bg-blue-50 text-primary text-[10px] font-bold uppercase tracking-wider"
+                  >Actual</span
+                >
+                <span class="text-text-secondary text-xs font-medium">
+                  Destino 2 de 4
+                </span>
+              </div>
+              <h2 class="text-text-main text-xl font-bold leading-tight">
+                Juan Pérez
+              </h2>
+              <p class="text-text-secondary text-sm font-normal leading-normal">
+                Av. Reforma 222, CDMX
+              </p>
+              <div class="flex items-center gap-3 mt-3">
+                <div
+                  class="flex items-center gap-1.5 text-text-main bg-gray-50 px-2 py-1 rounded-md border border-gray-100"
+                >
+                  <span
+                    class="material-symbols-outlined text-[16px] text-primary"
+                    >schedule</span
+                  >
+                  <span class="text-xs font-semibold">10:45 AM (12m)</span>
+                </div>
+                <div
+                  class="flex items-center gap-1 text-amber-500 text-xs px-2 py-1 rounded-md bg-amber-50 border border-amber-100"
+                >
+                  <span class="material-symbols-outlined text-[14px]"
+                    >traffic</span
+                  >
+                  <span class="font-medium">Tráfico moderado</span>
+                </div>
+              </div>
+            </div>
+            <button
+              class="flex-shrink-0 flex flex-col items-center justify-center bg-blue-50 hover:bg-blue-100 rounded-2xl w-14 h-14 border border-blue-100 transition-colors mt-2 text-primary"
+            >
+              <span class="material-symbols-outlined text-[26px]"
+                >navigation</span
+              >
+              <span class="text-[10px] font-medium mt-0.5">Ir</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <button
+              class="flex items-center justify-center gap-2 py-3 rounded-xl bg-bg-app hover:bg-gray-100 text-sm font-medium text-text-main transition-colors border border-border-soft"
+            >
+              <span class="material-symbols-outlined text-gray-400 text-[20px]"
+                >call</span
+              >
+              Llamar
+            </button>
+            <button
+              class="flex items-center justify-center gap-2 py-3 rounded-xl bg-bg-app hover:bg-gray-100 text-sm font-medium text-text-main transition-colors border border-border-soft"
+            >
+              <span class="material-symbols-outlined text-gray-400 text-[20px]"
+                >chat</span
+              >
+              Mensaje
+            </button>
+          </div>
+          <div class="border-t border-border-soft pt-4">
+            <h3
+              class="text-xs font-bold text-text-secondary uppercase tracking-wider mb-3"
+            >
+              Siguientes Paradas
+            </h3>
+            <div class="space-y-3">
+              <div
+                class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-colors"
+              >
+                <div
+                  class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center font-bold text-xs"
+                >
+                  3
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-text-main">
+                    Cafetería Central
+                  </h4>
+                  <p class="text-xs text-text-secondary">
+                    Calle 5 de Mayo, Centro
+                  </p>
+                </div>
+                <span class="text-xs text-text-secondary font-medium"
+                  >11:15 AM</span
+                >
+              </div>
+              <div
+                class="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 border border-transparent hover:border-gray-100 transition-colors"
+              >
+                <div
+                  class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center font-bold text-xs"
+                >
+                  4
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-text-main">
+                    Oficinas WeWork
+                  </h4>
+                  <p class="text-xs text-text-secondary">Varsovia 36, Juárez</p>
+                </div>
+                <span class="text-xs text-text-secondary font-medium"
+                  >11:45 AM</span
+                >
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-xl opacity-50">
+                <div
+                  class="w-8 h-8 rounded-full bg-gray-50 text-gray-300 flex items-center justify-center font-bold text-xs"
+                >
+                  5
+                </div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-400">
+                    Fin de Ruta
+                  </h4>
+                  <p class="text-xs text-gray-300">Retorno a base</p>
+                </div>
+                <span class="text-xs text-gray-300 font-medium">12:30 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
